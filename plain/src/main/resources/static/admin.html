@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Inquiries | Staff</title>
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .wrap{max-width:1200px;margin:0 auto;padding:32px 24px}
+  .tools{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin:16px 0 24px}
+  .tools input{max-width:320px}
+  .scroll{overflow-x:auto;background:#fff;border:1px solid var(--border);border-radius:8px}
+  table{border-collapse:collapse;width:100%;font-size:14px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{background:var(--gray);color:var(--navy)}
+  td.details{min-width:260px;white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Consultation inquiries</h1>
+  <div class="tools">
+    <div><label for="key">Admin key</label><input id="key" type="password" autocomplete="off"></div>
+    <button class="btn" id="load" type="button">Load inquiries</button>
+  </div>
+  <p class="status" id="msg" role="status" aria-live="polite"></p>
+  <div class="scroll"><table id="tbl" hidden>
+    <thead><tr><th>Reference</th><th>Received</th><th>Name</th><th>Organization</th><th>Email</th><th>Phone</th><th>Service</th><th>Details</th><th>Status</th></tr></thead>
+    <tbody></tbody>
+  </table></div>
+</main>
+<script>
+const msg = document.getElementById("msg"), tbl = document.getElementById("tbl");
+document.getElementById("load").addEventListener("click", async () => {
+  msg.className = "status"; msg.textContent = "Loading...";
+  try {
+    const res = await fetch("/api/admin/inquiries", { headers: { "X-Admin-Key": document.getElementById("key").value } });
+    if (res.status === 401) { msg.className = "status bad"; msg.textContent = "Wrong admin key."; return; }
+    if (res.status === 404) { msg.className = "status bad"; msg.textContent = "Admin page is disabled. Set app.admin.key in application.properties."; return; }
+    const rows = await res.json();
+    const body = tbl.querySelector("tbody"); body.textContent = "";
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      [r.referenceNumber, new Date(r.createdAt).toLocaleString(), r.fullName, r.organization, r.workEmail,
+       r.phone || "", r.serviceInterest, r.details, r.status].forEach((v, i) => {
+        const td = document.createElement("td"); td.textContent = v;      // textContent = safe
+        if (i === 7) td.className = "details"; tr.appendChild(td);
+      });
+      body.appendChild(tr);
+    });
+    tbl.hidden = false; msg.className = "status ok"; msg.textContent = rows.length + " inquiries.";
+  } catch (e) { msg.className = "status bad"; msg.textContent = "Could not reach the server."; }
+});
+</script>
+</body>
+</html>

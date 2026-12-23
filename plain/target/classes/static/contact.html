@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Sesson Strategic Solutions</title>
+<meta name="description" content="Request a consultation with Sesson Strategic Solutions LLC, a veteran-owned firm for military training, Section 508 compliance, leadership development and professional seminars.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header class="nav">
+  <a class="brand" href="index.html" aria-label="Sesson Strategic Solutions home">
+    <span class="logo" aria-hidden="true">S3</span>
+    <span><span class="brand-name">Sesson Strategic Solutions</span><span class="brand-sub">Veteran-Owned Consulting</span></span>
+  </a>
+  <nav class="menu" aria-label="Main">
+    <a class="link" href="index.html">Home</a>
+    <a class="link" href="about.html">About</a>
+    <a class="link" href="services.html">Services</a>
+    <a class="link" href="contact.html" aria-current="page">Contact</a>
+    <a class="btn btn-sm" href="#inquiry-title">Request Consultation</a>
+  </nav>
+</header>
+
+<main id="main" class="page">
+  <div class="layout">
+
+    <section class="card" aria-labelledby="inquiry-title">
+      <h1 id="inquiry-title">Consultation Inquiry</h1>
+      <p class="note">Fields marked with an asterisk <span class="req" aria-hidden="true">*</span> are required.</p>
+
+      <form id="inquiry-form" novalidate>
+        <div class="row">
+          <div class="field">
+            <label for="fullName">Full Name <span class="req" aria-hidden="true">*</span></label>
+            <input id="fullName" name="fullName" type="text" autocomplete="name" required aria-describedby="err-fullName">
+            <span class="err" id="err-fullName" data-error-for="fullName"></span>
+          </div>
+          <div class="field">
+            <label for="organization">Organization / Agency <span class="req" aria-hidden="true">*</span></label>
+            <input id="organization" name="organization" type="text" autocomplete="organization" required aria-describedby="err-organization">
+            <span class="err" id="err-organization" data-error-for="organization"></span>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="workEmail">Work Email <span class="req" aria-hidden="true">*</span></label>
+            <input id="workEmail" name="workEmail" type="email" autocomplete="email" required aria-describedby="err-workEmail">
+            <span class="err" id="err-workEmail" data-error-for="workEmail"></span>
+          </div>
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="err-phone">
+            <span class="err" id="err-phone" data-error-for="phone"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="serviceInterest">Service Interest <span class="req" aria-hidden="true">*</span></label>
+          <select id="serviceInterest" name="serviceInterest" required aria-describedby="err-serviceInterest">
+            <option value="">-- Select a Service Area --</option>
+            <option value="military-training">Military Training</option>
+            <option value="section-508-compliance">Section 508 Compliance</option>
+            <option value="workforce-development">Workforce Development</option>
+            <option value="professional-seminars">Professional Seminars</option>
+            <option value="other">Other / Not Sure</option>
+          </select>
+          <span class="err" id="err-serviceInterest" data-error-for="serviceInterest"></span>
+        </div>
+
+        <div class="field">
+          <label for="details">Project / Inquiry Details <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="details" name="details" required aria-describedby="err-details"></textarea>
+          <span class="err" id="err-details" data-error-for="details"></span>
+        </div>
+
+        <!-- Honeypot: invisible to people, tempting to bots. Leave it empty. -->
+        <div class="hp" aria-hidden="true">
+          <label for="website">Website</label>
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
+        <div class="consent">
+          <input id="consent" name="consent" type="checkbox" required aria-describedby="err-consent">
+          <label for="consent">I consent to Sesson Strategic Solutions LLC collecting and using my submitted information to respond to this inquiry. <span class="req" aria-hidden="true">*</span></label>
+        </div>
+        <span class="err" id="err-consent" data-error-for="consent"></span>
+
+        <button class="btn" type="submit" id="submit-btn">Request Consultation</button>
+        <p class="status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <aside class="card side" aria-labelledby="direct-title">
+      <h2 id="direct-title">Direct Contact</h2>
+      <hr class="rule">
+      <dl>
+        <dt>Phone:</dt>
+        <dd><a href="tel:+10000000000">[PLACEHOLDER: (000) 000-0000]</a></dd>
+        <dt>Email:</dt>
+        <dd><a href="mailto:info@sessonstrategic.com">[PLACEHOLDER: info@sessonstrategic.com]</a></dd>
+        <dt>Business Hours:</dt>
+        <dd>Monday &ndash; Friday, 8:00 AM &ndash; 5:00 PM EST</dd>
+        <dt>SAM.gov / CAGE / UEI:</dt>
+        <dd>[PLACEHOLDER: Insert UEI &amp; CAGE Code]</dd>
+      </dl>
+    </aside>
+
+  </div>
+</main>
+
+<script src="js/inquiry.js"></script>
+</body>
+</html>
